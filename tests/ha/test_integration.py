@@ -387,10 +387,11 @@ async def test_tank_card_served(hass, hass_client):
     hass.config.components.add("frontend")
     with patch("homeassistant.components.frontend.add_extra_js_url") as add_js:
         await add_entry(hass)
-    add_js.assert_called_once()
-    assert add_js.call_args.args[1].startswith("/camper_wasser/camper-wasser-tank-card.js?v=")
+    urls = [call.args[1].split("?v=")[0] for call in add_js.call_args_list]
+    assert urls == ["/camper_wasser/dashboard.js", "/camper_wasser/camper-wasser-tank-card.js"]
 
     client = await hass_client()
+    assert (await client.get("/camper_wasser/dashboard.js")).status == 200
     response = await client.get("/camper_wasser/camper-wasser-tank-card.js")
     assert response.status == 200
     assert 'customElements.define(CARD, SimarineTankCard)' in await response.text()
