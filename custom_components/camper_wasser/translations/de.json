@@ -1,0 +1,135 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "STRx-Gerät zum Einrichten wählen.",
+        "data": {
+          "address": "Gerät"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "{name} einrichten?\n\nSendemodus: **{mode}**. Der Füllstand wird nur gesendet, solange in der Simarine-Connect-App unter Device Management → Broadcast Settings der Broadcast Mode eingeschaltet ist."
+      },
+      "get_encryption_key": {
+        "title": "Schlüssel",
+        "description": "{name} verschlüsselt seine Sendung. In der Simarine-Connect-App Device Management → Broadcast Settings → Show Encryption Key öffnen und die 32 Hexadezimalzeichen eingeben. Vor dem Absenden die App trennen: Solange sie verbunden ist, sendet das Messgerät nicht und der Schlüssel lässt sich nicht prüfen.\n\nNach Regenerate Encryption Key oder Werksreset muss der neue Schlüssel hier erneut eingegeben werden.",
+        "data": {
+          "encryption_key": "Schlüssel"
+        }
+      },
+      "reconfigure": {
+        "title": "Schlüssel",
+        "description": "Schlüssel von {name} ändern.\n\nLeer lassen, wenn das Gerät absichtlich im Modus Open sendet. Solange ein Schlüssel gesetzt ist, werden unverschlüsselte Sendungen verworfen.",
+        "data": {
+          "encryption_key": "Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "no_scan_response": "Keine Scan-Antwort vom Gerät. Prüfen, ob es in Reichweite ist, kein anderer verbunden ist und ein Bluetooth-Adapter oder Proxy aktiv suchen kann.",
+      "invalid_key_format": "Der Schlüssel muss aus 32 Hexadezimalzeichen bestehen.",
+      "decryption_failed": "Der Schlüssel passt nicht zur Sendung. Prüfen, ob es der aktuelle Schlüssel aus der App ist.",
+      "not_broadcasting": "{name} sendet gerade nicht, vermutlich ist die Simarine-Connect-App noch verbunden. App trennen und erneut absenden."
+    },
+    "abort": {
+      "already_configured": "Gerät ist bereits eingerichtet",
+      "already_in_progress": "Die Einrichtung läuft bereits",
+      "no_devices_found": "Kein STRx in Reichweite gefunden",
+      "unsupported_protocol": "Das Gerät nutzt eine Protokollversion, die diese Integration nicht unterstützt. Integration aktualisieren.",
+      "reauth_successful": "Schlüssel aktualisiert",
+      "reconfigure_successful": "Schlüssel aktualisiert"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tankangaben",
+        "description": "Tankvolumen und Tankart von {name} von Hand eingeben. Eingeschaltet ersetzen sie die Angaben des Messgeräts, ein leeres Feld behält dessen Wert. Nützlich bei High Security (das Gerät sendet sie nie) und bei Medium Security (nur sechs Minuten nach einer Änderung).",
+        "data": {
+          "manual_tank": "Tankangaben von Hand eingeben",
+          "tank_volume": "Tankvolumen",
+          "tank_type": "Tankart"
+        },
+        "data_description": {
+          "manual_tank": "Ausschalten, um wieder die Angaben des Messgeräts zu nutzen. Die Werte unten bleiben gespeichert.",
+          "tank_volume": "Volles Tankvolumen wie in der Simarine-Connect-App eingestellt."
+        }
+      }
+    },
+    "error": {
+      "manual_empty": "Tankvolumen, Tankart oder beides eingeben."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Füllstand"
+      },
+      "volume": {
+        "name": "Inhalt"
+      },
+      "tank_volume_total": {
+        "name": "Tankvolumen"
+      },
+      "tank_type": {
+        "name": "Tankart",
+        "state": {
+          "other": "Sonstiges",
+          "fresh_water": "Frischwasser",
+          "gray_water": "Grauwasser",
+          "black_water": "Schwarzwasser",
+          "fuel": "Kraftstoff"
+        }
+      },
+      "broadcast_mode": {
+        "name": "Sendemodus",
+        "state": {
+          "off": "Aus",
+          "high_security": "Hohe Sicherheit",
+          "medium_security": "Mittlere Sicherheit",
+          "low_security": "Niedrige Sicherheit",
+          "open": "Offen"
+        }
+      },
+      "status": {
+        "name": "Sendestatus",
+        "state": {
+          "ok": "OK",
+          "waiting_scan_response": "Warte auf Scan-Antwort",
+          "no_measurement": "Keine Messung",
+          "broadcast_off": "Senden aus",
+          "key_needed": "Schlüssel erforderlich",
+          "key_rejected": "Schlüssel abgelehnt",
+          "downgrade_rejected": "Unverschlüsselte Sendung verworfen",
+          "unsupported_protocol": "Protokoll nicht unterstützt",
+          "unknown_mode": "Unbekannter Sendemodus"
+        }
+      },
+      "rssi": {
+        "name": "Signalstärke"
+      }
+    }
+  },
+  "issues": {
+    "encryption_downgrade": {
+      "title": "{name} verschlüsselt nicht mehr",
+      "description": "{name} hat einen Schlüssel, sendet den Füllstand aber unverschlüsselt (Open). Der Wert wird verworfen, weil eine unverschlüsselte Sendung gefälscht werden kann.\n\nWar das Absicht, das Gerät neu konfigurieren und den Schlüssel leeren. Sonst in der Simarine-Connect-App wieder einen Security-Modus wählen."
+    },
+    "unsupported_protocol": {
+      "title": "{name} nutzt ein nicht unterstütztes Protokoll",
+      "description": "{name} sendet mit einer Protokoll-Hauptversion, die diese Integration nicht unterstützt. Camper Wasser aktualisieren."
+    }
+  },
+  "selector": {
+    "tank_type": {
+      "options": {
+        "other": "Sonstiges",
+        "fresh_water": "Frischwasser",
+        "gray_water": "Grauwasser",
+        "black_water": "Schwarzwasser",
+        "fuel": "Kraftstoff"
+      }
+    }
+  }
+}

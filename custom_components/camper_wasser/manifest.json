@@ -1,0 +1,35 @@
+{
+  "domain": "camper_wasser",
+  "name": "Camper Wasser",
+  "after_dependencies": [
+    "frontend",
+    "http"
+  ],
+  "bluetooth": [
+    {
+      "service_data_uuid": "ea4a9703-a497-42a7-a177-f5a0b3214a0e",
+      "connectable": false
+    },
+    {
+      "service_data_uuid": "ea4a96f3-a497-42a7-a177-f5a0b3214a0e",
+      "connectable": false
+    }
+  ],
+  "categories": [
+    "water",
+    "energy"
+  ],
+  "codeowners": [
+    "@tom4tom"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth"
+  ],
+  "documentation": "https://github.com/tom4tom/ha-camper-wasser",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/tom4tom/ha-camper-wasser/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
